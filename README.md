@@ -36,4 +36,4 @@ Projeto desenvolvido para a disciplina de Programação para Web I. O sistema pe
   - Por que ajuda a Marlene: Facilita a rotina no balcão, pois ela não precisa entrar na tela de edição completa apenas para avisar que o bicho foi atendido ou que faltou. Além disso, o faturamento do dia e as notificações dão uma visão rápida de como está o movimento do petshop.
 
 ## Autor
-Seu Nome Completo - Sua Matrícula
+Eduardo Ibargoyen - 2025020517.
