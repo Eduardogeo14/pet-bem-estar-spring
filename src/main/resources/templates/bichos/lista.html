@@ -27,8 +27,9 @@
         <tbody>
             <tr th:each="b : ${bichos}">
                 <td th:text="${b.id}">1</td>
-                <td th:text="${b.nome}">Rex</td>
-                <td th:text="${b.tipo}">CACHORRO</td>
+				<td>
+				    <a th:href="@{/paginas/atendimentos/historico/{id}(id=${b.id})}" th:text="${b.nome}">Rex</a>
+				</td>                <td th:text="${b.tipo}">CACHORRO</td>
                 <td th:text="${b.tamanho}">MEDIO</td>
                 <td th:text="${b.tutor.nome}">Nome do Tutor</td>
                 <td>
