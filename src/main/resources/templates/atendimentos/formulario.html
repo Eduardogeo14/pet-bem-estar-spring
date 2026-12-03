@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${atendimento.id == null ? 'Novo Atendimento' : 'Editar Atendimento'}">Atendimento</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <div th:replace="~{fragments/cabecalho :: cabecalho}"></div>
+
+    <h1 th:text="${atendimento.id == null ? 'Novo Atendimento' : 'Editar Atendimento'}">Atendimento</h1>
+
+    <form th:action="${atendimento.id == null} ? @{/paginas/atendimentos/novo} : @{/paginas/atendimentos/{id}/editar(id=${atendimento.id})}" 
+          th:object="${atendimento}" method="post">
+        
+        <input type="hidden" th:if="${atendimento.id != null}" th:field="*{id}">
+
+        <div th:if="${erro}" style="color: red; margin-bottom: 15px; font-weight: bold; text-align: center;" th:text="${erro}"></div>
+
+        <p>
+            <label>Bicho</label>
+            <select th:field="*{bicho.id}">
+                <option value="">Selecione um bicho...</option> 
+                <option th:each="b : ${bichos}" th:value="${b.id}" th:text="${b.nome}"></option>
+            </select>
+        </p>
+
+        <p>
+            <label>Tipo de Serviço</label>
+            <select th:field="*{tipoServico}">
+                <option th:each="tipo : ${tiposServico}" th:value="${tipo}" th:text="${tipo}"></option>
+            </select>
+        </p>
+
+        <p>
+            <label>Data e Hora</label>
+            <input type="datetime-local" th:field="*{dataHora}">
+        </p>
+
+        <p>
+            <label>Valor (R$)</label>
+            <input type="number" step="0.01" th:field="*{valor}">
+        </p>
+
+        <p>
+            <label>Situação</label>
+            <select th:field="*{situacao}">
+                <option th:each="sit : ${situacoes}" th:value="${sit}" th:text="${sit}"></option>
+            </select>
+        </p>
+
+        <button type="submit">Salvar</button>
+        <a th:href="@{/paginas/atendimentos}">Cancelar</a>
+    </form>
+
+</body>
+</html>

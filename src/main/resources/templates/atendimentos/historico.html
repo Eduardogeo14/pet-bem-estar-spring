@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Histórico do Bicho</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <div th:replace="~{fragments/cabecalho :: cabecalho}"></div>
+
+    <h1 th:text="'Histórico de: ' + ${bicho.nome}">Histórico</h1>
+    <p style="text-align: center;">
+        <strong>Tutor:</strong> <span th:text="${bicho.tutor.nome}">Nome do Tutor</span> | 
+        <strong>Tipo:</strong> <span th:text="${bicho.tipo}">Cachorro</span>
+    </p>
+
+    <table style="width: 90%; margin: 20px auto; border-collapse: collapse; text-align: center;">
+        <thead style="background-color: #2E8B7A; color: white;">
+            <tr>
+                <th style="padding: 10px;">Data/Hora</th>
+                <th style="padding: 10px;">Serviço</th>
+                <th style="padding: 10px;">Valor</th>
+                <th style="padding: 10px;">Situação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:if="${#lists.isEmpty(atendimentos)}">
+                <td colspan="4" style="text-align: center; padding: 20px;">Nenhum atendimento registrado para este bicho.</td>
+            </tr>
+            <tr th:each="a : ${atendimentos}" style="border-bottom: 1px solid #ddd;">
+                <!-- O #temporals formata a data como dd/MM/yyyy HH:mm -->
+                <td th:text="${#temporals.format(a.dataHora, 'dd/MM/yyyy HH:mm')}">01/01/2026 10:00</td>
+                <td th:text="${a.tipoServico}">Banho</td>
+                <td th:text="'R$ ' + ${#numbers.formatDecimal(a.valor, 1, 2)}">50,00</td>
+                <td th:text="${a.situacao}">MARCADO</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div style="text-align: center;">
+        <a th:href="@{/paginas/bichos}">Voltar para Bichos</a>
+    </div>
+
+</body>
+</html>

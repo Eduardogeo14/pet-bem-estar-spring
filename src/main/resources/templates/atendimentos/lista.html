@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Atendimentos - Pet Bem-Estar</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <div th:replace="~{fragments/cabecalho :: cabecalho}"></div>
+
+    <h1>Atendimentos</h1>
+
+    <!-- Botão Novo -->
+    <a th:href="@{/paginas/atendimentos/novo}" class="btn-novo" style="margin-bottom: 20px;">+ Novo Atendimento</a>
+
+    <div th:if="${mensagem}" class="alerta-sucesso" th:text="${mensagem}"></div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Bicho</th>
+                <th>Serviço</th>
+                <th>Data e Hora</th>
+                <th>Valor</th>
+                <th>Situação</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:if="${#lists.isEmpty(atendimentos)}">
+                <td colspan="6" style="text-align: center;">Nenhum atendimento cadastrado.</td>
+            </tr>
+            <tr th:each="a : ${atendimentos}">
+                <td th:text="${a.bicho.nome}">Rex</td>
+                <td th:text="${a.tipoServico}">Banho</td>
+                <td th:text="${#temporals.format(a.dataHora, 'dd/MM/yyyy HH:mm')}">01/01/2026 10:00</td>
+                <td th:text="'R$ ' + ${#numbers.formatDecimal(a.valor, 1, 2)}">50,00</td>
+                <td th:text="${a.situacao}">MARCADO</td>
+                <td>
+                    <a th:href="@{/paginas/atendimentos/{id}/editar(id=${a.id})}">Editar</a>
+                    
+                    <form th:action="@{/paginas/atendimentos/{id}/remover(id=${a.id})}" method="post" style="display:inline;">
+                        <button type="submit" class="btn-remover" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>
