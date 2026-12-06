@@ -40,6 +40,6 @@ Validação no `AtendimentoService` impedindo choque de horário (não pode have
 * **Histórico:** Na lista de bichos, o nome leva a uma página com o histórico de atendimentos ordenado do mais recente para o mais antigo (via JPQL no DAO).
 * **Faturamento:** Página com o total arrecadado no mês (com filtro para escolher o mês/ano), somando apenas os atendimentos com situação "Realizado" (via JPQL no DAO).
 
-### ⭐ Item 4: Funcionalidade Extra - Agenda de Hoje (Dashboard)
+###  Item 4: Funcionalidade Extra - Agenda de Hoje (Dashboard)
 * **O que foi feito:** Criação de uma página inicial (Home) que funciona como uma Agenda de Hoje. Ela exibe cards com o total de atendimentos do dia, quantos foram realizados, faltas, desmarcados e o faturamento diário. Abaixo, uma lista dos agendamentos do dia com botões de ação rápida (Realizado, Faltou, Desmarcar) para alterar a situação com um único clique.
 * **Por que ajuda a Marlene:** Facilita a rotina no balcão, pois ela não precisa entrar na tela de edição completa apenas para avisar que o bicho foi atendido ou que faltou. Além disso, o faturamento do dia e as notificações dão uma visão rápida de como está o movimento do petshop.
