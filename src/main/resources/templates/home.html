@@ -71,17 +71,17 @@
                 <td>
                     <form th:if="${a.situacao != 'REALIZADO'}" th:action="@{/atendimentos/{id}/mudar-situacao(id=${a.id})}" method="post">
                         <input type="hidden" name="situacao" value="REALIZADO">
-                        <button type="submit" style="padding: 6px 12px; font-size: 14px;">✅ Realizado</button>
+                        <button type="submit" style="padding: 6px 12px; font-size: 14px;">Realizado</button>
                     </form>
 
                     <form th:if="${a.situacao != 'FALTOU'}" th:action="@{/atendimentos/{id}/mudar-situacao(id=${a.id})}" method="post">
                         <input type="hidden" name="situacao" value="FALTOU">
-                        <button type="submit" class="btn-remover" style="padding: 6px 12px; font-size: 14px;">❌ Faltou</button>
+                        <button type="submit" class="btn-remover" style="padding: 6px 12px; font-size: 14px;">Faltou</button>
                     </form>
                     
                     <form th:if="${a.situacao != 'DESMARCADO'}" th:action="@{/atendimentos/{id}/mudar-situacao(id=${a.id})}" method="post">
                         <input type="hidden" name="situacao" value="DESMARCADO">
-                        <button type="submit" style="padding: 6px 12px; font-size: 14px; background-color: var(--laranja);">🚫 Desmarcar</button>
+                        <button type="submit" style="padding: 6px 12px; font-size: 14px; background-color: var(--laranja);">Desmarcar</button>
                     </form>
                 </td>
             </tr>

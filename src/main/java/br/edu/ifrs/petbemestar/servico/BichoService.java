@@ -44,7 +44,11 @@ public class BichoService {
 	}
 	
 	public void remover(Long id) {
-		bichoDAO.remover(id);
+		
+	    if (bichoDAO.temAtendimentos(id)) {
+	        throw new RegraDeNegocioException("Não é possível remover este bicho, pois ele possui atendimentos cadastrados.");
+	    }
+	    bichoDAO.remover(id);
 	}
 	
 	private void exigirTutorValido(Bicho bicho) {

@@ -8,6 +8,14 @@
 <body>
 
     <div th:replace="~{fragments/cabecalho :: cabecalho}"></div>
+	
+	<div th:if="${mensagem}" class="alerta-sucesso">
+	    <span th:text="${mensagem}"></span>
+	</div>
+
+	<div th:if="${erro}" class="alerta-erro">
+	    <span th:text="${erro}"></span>
+	</div>
 
     <h1>Lista de Bichos</h1>
     

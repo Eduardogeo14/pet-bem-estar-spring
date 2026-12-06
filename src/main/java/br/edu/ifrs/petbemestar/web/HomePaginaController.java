@@ -8,6 +8,9 @@ import org.springframework.web.bind.annotation.*;
 import br.edu.ifrs.petbemestar.dominio.Atendimento;
 import br.edu.ifrs.petbemestar.dominio.SituacaoAtendimentoEnum;
 import br.edu.ifrs.petbemestar.servico.AtendimentoService;
+import br.edu.ifrs.petbemestar.servico.RegraDeNegocioException;
+
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class HomePaginaController {
@@ -45,11 +48,16 @@ public class HomePaginaController {
         return "home"; 
     }
     @PostMapping("/atendimentos/{id}/mudar-situacao")
-    public String mudarSituacao(@PathVariable Long id, @RequestParam("situacao") SituacaoAtendimentoEnum novaSituacao) {
+    public String mudarSituacao(@PathVariable Long id, @RequestParam("situacao") SituacaoAtendimentoEnum novaSituacao, RedirectAttributes atributos) {
         Atendimento atendimento = atendimentoService.buscarPorId(id);
         if (atendimento != null) {
-            atendimento.setSituacao(novaSituacao);
-            atendimentoService.salvar(atendimento); 
+            try {
+                atendimento.setSituacao(novaSituacao);
+                atendimentoService.salvar(atendimento);
+                atributos.addFlashAttribute("mensagem", "Situação atualizada com sucesso.");
+            } catch (RegraDeNegocioException e) {
+                atributos.addFlashAttribute("erro", e.getMessage());
+            }
         }
         return "redirect:/";
     }

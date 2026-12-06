@@ -12,4 +12,5 @@ public interface BichoDAO {
 	void atualizar(Bicho bicho);
 	void remover(Long id);
 	List<Bicho> buscarPorTutor(Long id);
+	boolean temAtendimentos(Long idBicho);
 }

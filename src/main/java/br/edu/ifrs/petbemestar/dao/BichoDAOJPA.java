@@ -51,4 +51,13 @@ public class BichoDAOJPA implements BichoDAO{
 	public List<Bicho> buscarPorTutor(Long idTutor){
 		return em.createQuery("Select b From Bicho b WHERE b.tutor.id = :idTutor", Bicho.class).setParameter("idTutor", idTutor).getResultList();
 	}
+	
+	@Override
+	public boolean temAtendimentos(Long idBicho) {
+	    Long total = em.createQuery("SELECT COUNT(a) FROM Atendimento a WHERE a.bicho.id = :idBicho", Long.class)
+	                   .setParameter("idBicho", idBicho)
+	                   .getSingleResult();
+	    return total > 0;
+	}
+	
 }
