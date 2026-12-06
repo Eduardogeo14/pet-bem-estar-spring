@@ -1,11 +1,11 @@
-# Pet Bem-Estar - Sistema de Gestão 🐾
+# Pet Bem-Estar - Sistema de Gestão 
 
 Projeto desenvolvido para a disciplina de Programação para Web I. O sistema permite o cadastro de tutores, bichos, atendimentos e conta com uma agenda diária (Dashboard) para facilitar a rotina do petshop.
 
-## 👨‍💻 Autor
+##  Autor
 **Eduardo Ibargoyen** - Matrícula: 2025020517
 
-## 🛠 Tecnologias Utilizadas
+##  Tecnologias Utilizadas
 * Java 17
 * Spring Boot
 * Spring Data JPA / Hibernate
@@ -13,7 +13,7 @@ Projeto desenvolvido para a disciplina de Programação para Web I. O sistema pe
 * MySQL
 * HTML / CSS
 
-## 🗄️ Banco de Dados e Como Rodar o Projeto
+##  Banco de Dados e Como Rodar o Projeto
 O projeto utiliza o banco de dados MySQL chamado `petbemestar_spring`.
 1. Certifique-se de que o MySQL está rodando na porta 3306 (pode ser via XAMPP ou instalação local).
 2. As credenciais de acesso estão configuradas no arquivo `src/main/resources/application.properties`. (O banco é criado automaticamente na primeira execução e as tabelas são geradas pelo Hibernate).
@@ -29,7 +29,7 @@ Nesta etapa, o sistema foi estruturado com uma **camada de serviços** (Services
 * **Autenticação:** Páginas de login e cadastro com senhas criptografadas via BCrypt. Um Interceptor protege as rotas, exigindo autenticação.
 * **Identidade Visual:** Aplicação da paleta de cores (verde, laranja e fundo creme) e logo do Pet Bem-Estar em todas as páginas.
 
-## 🚀 O que foi feito na N3
+##  O que foi feito na N3
 ### Item 1: Os Atendimentos
 Cadastro completo de atendimentos com select de bichos, tipo de serviço (enum), data/hora e valor. Listagem com o nome do bicho, edição e alteração de situação (Marcado, Realizado, Desmarcado, Faltou). Todas as operações passam pela camada de serviço (`AtendimentoService`).
 
